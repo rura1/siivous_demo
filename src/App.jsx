@@ -5,6 +5,8 @@ import {AlertIcon, FeedPersonIcon} from '@primer/octicons-react'
 
 function App() {
   const [activeTab, setActiveTab] = useState('elsa')
+  const [selectedReplacement, setSelectedReplacement] = useState(null)
+  const [selectedReplacementTask2, setSelectedReplacementTask2] = useState(null)
 
   return (
     <div className="app-layout">
@@ -78,54 +80,84 @@ function App() {
             aria-label="Elsa, Sairauspoissaolo"
           >
             <div className="app-content-inner">
-              <div className="app-content-left">
-                <h3>Elsa, Sairauspoissaolo</h3>
-                {/* create a profile card for Elsa with a profile picture, name, and a short description */}
-                <div className="profile-card">
-                  <div className="profile-card-header">
-                    <FeedPersonIcon size={16} style={{ marginRight: '8px' }} />
-                    <div style={{ fontWeight: 'bold' }}>Elsa Virtanen</div>
+              <div className="app-content-columns">
+                <div className="app-content-left">
+                  <h3>Elsa, Sairauspoissaolo</h3>
+                  {/* create a profile card for Elsa with a profile picture, name, and a short description */}
+                  <div className="profile-card">
+                    <div className="profile-card-header">
+                      <FeedPersonIcon size={16} style={{ marginRight: '8px' }} />
+                      <div style={{ fontWeight: 'bold' }}>Elsa Virtanen</div>
+                    </div>
+                    <div style={{ textAlign: 'left' }}>Sairauspoissaolo</div>
                   </div>
-                  <div style={{ textAlign: 'left' }}>Sairauspoissaolo</div>
+                  <div style={{ fontWeight: 'bold' }}>Kuvaus</div>
+                  <p>Työntekijä Elsa on ilmoittanut sairauspoissaolosta. Tarkista hänen aikataulunsa ja tee tarvittavat muutokset.</p>
                 </div>
-                <div style={{ fontWeight: 'bold' }}>Kuvaus</div>
-                <p>Työntekijä Elsa on ilmoittanut sairauspoissaolosta. Tarkista hänen aikataulunsa ja tee tarvittavat muutokset.</p>
+                <div className="app-content-right">
+                  <h2>Vaikutetut tehtävät</h2>
+                  <div className="profile-card">
+                    <div className="profile-card-header">
+                      <div style={{ fontWeight: 'bold' }}>Siivous Kohde A</div>
+                    </div>
+                    <h2>Korvaavat työntekijät</h2>
+                    <div className="profile-card" aria-label="Mikko">
+                      <div className="profile-card-header">
+                        <FeedPersonIcon size={16} style={{ marginRight: '8px' }} />
+                        <div style={{ fontWeight: 'bold' }}>Mikko Meikäläinen</div>
+                      </div>
+                      <div className="profile-card-actions">
+                        <button
+                          className="profile-card-button"
+                          onClick={() => setSelectedReplacement('Mikko Meikäläinen')}
+                          disabled={selectedReplacementTask2 === 'Mikko Meikäläinen'}
+                        >
+                          Hyväksy siirto
+                        </button>
+                        <button className="profile-card-button">Hylkää siirto</button>
+                      </div>
+                      {/*active only show this message if the selected replacement is the same as the one in the other task*/}
+                      {selectedReplacementTask2 === 'Mikko Meikäläinen' && (
+                        <div className="profile-card-warning">Valittu korvaava työntekijä ei voi olla sama kuin toisessa tehtävässä.</div>
+                      )}
+                    </div>
+                    <div className="profile-card" aria-label="Sanni">
+                      <div className="profile-card-header">
+                        <FeedPersonIcon size={16} style={{ marginRight: '8px' }} />
+                        <div style={{ fontWeight: 'bold' }}>Sanni Korhonen</div>
+                      </div>
+                      <div className="profile-card-actions">
+                        <button className="profile-card-button" onClick={() => setSelectedReplacement('Sanni Korhonen')}>Hyväksy siirto</button>
+                        <button className="profile-card-button">Hylkää siirto</button>
+                      </div>
+                      {selectedReplacementTask2 === 'Sanni Korhonen' && (
+                        <div className="profile-card-warning">Valittu korvaava työntekijä ei voi olla sama kuin toisessa tehtävässä.</div>
+                      )}
+                    </div>
+                  </div>
+                </div>
               </div>
-              <div className="app-content-right">
-                <h2>Vaikutetut tehtävät</h2>
-                <div className="profile-card">
-                  <div className="profile-card-header">
-                    <div style={{ fontWeight: 'bold' }}>Siivous Kohde A</div>
-                  </div>
-                  <h2>Korvaavat työntekijät</h2>
-                  <div className="profile-card" aria-label="Mikko">
+              <div className="app-content-bottom">
+                
+                <h1>Valittu korvaava työntekijä</h1>
+                {selectedReplacement && (
+                  <div className="profile-card">
                     <div className="profile-card-header">
                       <FeedPersonIcon size={16} style={{ marginRight: '8px' }} />
-                      <div style={{ fontWeight: 'bold' }}>Mikko Meikäläinen</div>
-                    </div>
-                    <div className="profile-card-actions">
-                      <button className="profile-card-button">Hyväksy siirto</button>
-                      <button className="profile-card-button">Hylkää siirto</button>
+                      <div style={{ fontWeight: 'bold' }}>{selectedReplacement}</div>
                     </div>
                   </div>
-                  <div className="profile-card" aria-label="Sanni">
-                    <div className="profile-card-header">
-                      <FeedPersonIcon size={16} style={{ marginRight: '8px' }} />
-                      <div style={{ fontWeight: 'bold' }}>Sanni Korhonen</div>
-                    </div>
-                    <div className="profile-card-actions">
-                      <button className="profile-card-button">Hyväksy siirto</button>
-                      <button className="profile-card-button">Hylkää siirto</button>
-                    </div>
-                  </div>
-                </div>
+                )}
               </div>
             </div>
+            
           </div>
           <div
             className={`tabcontent milla-tab${activeTab === 'milla' ? ' active' : ''}`}
-            role="tabpanel">
-              <div className="app-content-inner">
+            role="tabpanel"
+          >
+            <div className="app-content-inner">
+              <div className="app-content-columns">
                 <div className="app-content-left">
                   <h3>Milla, Aikatauluvaroitus</h3>
                   <div className="profile-card">
@@ -151,9 +183,18 @@ function App() {
                         <div style={{ fontWeight: 'bold' }}>Mikko Meikäläinen</div>
                       </div>
                       <div className="profile-card-actions">
-                        <button className="profile-card-button">Hyväksy siirto</button>
+                        <button
+                          className="profile-card-button"
+                          onClick={() => setSelectedReplacementTask2('Mikko Meikäläinen')}
+                          disabled={selectedReplacement === 'Mikko Meikäläinen'}
+                        >
+                          Hyväksy siirto
+                        </button>
                         <button className="profile-card-button">Hylkää siirto</button>
                       </div>
+                      {selectedReplacement === 'Mikko Meikäläinen' && (
+                        <div className="profile-card-warning">Valittu korvaava työntekijä ei voi olla sama kuin toisessa tehtävässä.</div>
+                      )}
                     </div>
                     <div className="profile-card" aria-label="Emilia">
                       <div className="profile-card-header">
@@ -161,14 +202,29 @@ function App() {
                         <div style={{ fontWeight: 'bold' }}>Emilia Laine</div>
                       </div>
                       <div className="profile-card-actions">
-                        <button className="profile-card-button">Hyväksy siirto</button>
+                        <button className="profile-card-button" onClick={() => setSelectedReplacementTask2('Emilia Laine')}>Hyväksy siirto</button>
                         <button className="profile-card-button">Hylkää siirto</button>
                       </div>
+                      {selectedReplacement === 'Emilia Laine' && (
+                        <div className="profile-card-warning">Valittu korvaava työntekijä ei voi olla sama kuin toisessa tehtävässä.</div>
+                      )}
                     </div>
                   </div>
                 </div>
               </div>
+              <div className="app-content-bottom">
+                <h1>Valittu korvaava työntekijä</h1>
+                {selectedReplacementTask2 && (
+                  <div className="profile-card">
+                    <div className="profile-card-header">
+                      <FeedPersonIcon size={16} style={{ marginRight: '8px' }} />
+                      <div style={{ fontWeight: 'bold' }}>{selectedReplacementTask2}</div>
+                    </div>
+                  </div>
+                )}
+              </div>
             </div>
+          </div>
 
         </div>
 
